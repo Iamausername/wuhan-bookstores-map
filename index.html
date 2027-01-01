@@ -386,10 +386,10 @@ body[data-k="2"] footer .excerpt{grid-area:1/1/2/-1;display:flex;align-items:cen
 body[data-k="2"] footer .excerpt[hidden],body[data-k="2"] .excerpt button[hidden]{display:none!important}
 body[data-k="2"] .excerpt button:not(#peek){width:34px;min-height:46px}
 body[data-k="2"] footer #peek{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;height:auto;overflow:visible;max-width:none}
-body[data-k="2"] footer #peek p{display:block;white-space:normal;overflow:visible;text-overflow:clip;max-width:29em;width:100%;min-height:2.8em;align-content:center;height:auto;max-height:none;font:400 clamp(16px,4.5vw,19px)/1.4 pen,book,serif;line-break:strict;text-wrap:balance;margin:0}
+body[data-k="2"] footer #peek p{display:block;white-space:normal;overflow:visible;text-overflow:clip;max-width:29em;width:100%;min-height:4.2em;align-content:center;height:auto;max-height:none;font:400 clamp(16px,4.5vw,19px)/1.4 pen,book,serif;line-break:strict;text-wrap:balance;margin:0}
 body[data-k="2"] footer #peek small{font:12px/1.5 system-ui;white-space:normal;max-width:none;overflow:visible;margin:0}
 }
-@media(max-width:366px){body[data-k="2"] footer #peek p{min-height:4.2em}}
+@media(max-width:330px){body[data-k="2"] footer #peek p{font-size:15px}}@media(min-width:530px) and (max-width:779px){body[data-k="2"] footer #peek p{min-height:2.8em}}
 @media(max-width:779px) and (max-height:550px){body[data-k="2"] footer .excerpt{display:none}}
 </style><body>
 <header><div class="row"><h1>武汉书店地图</h1></div><nav></nav><div class="row"><button class="find" id="export"></button></div></header>
@@ -782,13 +782,13 @@ $('pins').onclick=e=>{let ids=e.target.closest('.pin')?.dataset.ids;if(!e.detail
 view.onwheel=e=>{e.preventDefault();zoom(Math.exp(clip(-e.deltaY*.002,-.7,.7)),e.clientX-view.getBoundingClientRect().left,e.clientY-view.getBoundingClientRect().top)};
 $('plus').onclick=()=>zoom(1.6);$('minus').onclick=()=>zoom(1/1.6);$('home').onclick=()=>{forget();reset()};
 
-const picks=[[2, "书虫是这样的，哪怕不阅读，也能在书的存在本身中获得快乐。"], [17, "江景很开阔，书就一般了。"], [9, "老板一元一斤地收，两元一本地卖。"], [14, "想拍一张照片交代它到底多大，拍不下。"], [2, "这里的氛围让我觉得，如果我带不走大学藏书，放他那里是我的书的荣幸。"], [56, "可惜啊，马上要离开武汉了。"]];
+const picks=[[2, "书虫是这样的，哪怕不阅读，也能在书的存在本身中获得快乐。"], [2, "这里的氛围让我觉得，如果我带不走大学藏书，放他那里是我的书的荣幸。"], [2, "《蟫》中李云阶自叹“自惭于世都无补，生死书丛作蠹蟫”。"], [11, "一般的出版物在这基本见不到，反过来这边的在外面也基本见不到。"], [17, "江景很开阔，书就一般了。"], [7, "招牌小到我进了店才知道这就是崇信。"], [9, "店名究竟要怎么读，淘-旧书店还是淘旧-书店？"], [9, "老板一元一斤地收，两元一本地卖。"], [35, "《一间自己的房间》下面压着的，是一本《收集故事的二手书店》，这摆放真是充满象征意味。"], [26, "里面一侧是国学、旧书、汉译系列等，经营心理健康的同时也兼顾思想健康。"], [14, "想拍一张照片交代它到底多大，拍不下。"], [1, "书店招牌像层层青山又像森林，店名在右上角太阳的位置排开。"], [29, "我在这里看旧物的时间比看书还长。"], [41, "盐做的岛屿，是知识海中的精华析出形成的小片陆地。"], [27, "有一种震撼的感觉，又涌起一股康德所说的人在看见自己所不能克服却产生一种克服它的激情的“崇高”感。"], [3, "我一个人看书、找书、逛书店固然有趣，但是在此地能看到如此多的爱书之人，真是近乎于要流泪。"], [64, "这几年里我陆续见过的这么多书店里，它依旧是先锋、小众、独一份的存在。"], [56, "可惜啊，马上要离开武汉了。"]];
 const phoneQuote=matchMedia('(max-width:779px)');
 const original=quotes.slice();
 function chooseQuotes(){
  const set=phoneQuote.matches?picks.flatMap(([id,line])=>{
- const hit=original.find(([i,j,t])=>i===id&&t.includes(line));
- return hit?[[id,hit[1],line]]:[];
+ const hit=data.find(d=>d.i===id)?.v.findIndex(v=>v[1].includes(line.slice(0,8)));
+ return hit>=0?[[id,hit,line]]:[];
  }):original;
  quotes.splice(0,quotes.length,...set);qi=0;
  document.querySelector('.excerpt').hidden=!quotes.length;
