@@ -372,6 +372,25 @@ body[data-k="4"] footer .omit{grid-area:2/1}
 body[data-k="4"] footer #count{grid-area:2/2;justify-self:start}
 body[data-k="4"] footer .menus{grid-area:2/3/3/5!important;gap:18px}
 }
+
+@media(max-width:779px){
+body[data-k="2"] footer{border-top:0;grid-template-columns:auto 1fr auto auto!important;gap:1px 10px!important;padding-top:0}
+body[data-k="2"] footer .quick{display:contents!important}
+body[data-k="2"] footer #region{grid-area:2/1/3/3}
+body[data-k="2"] footer #rating{grid-area:2/3/3/5}
+body[data-k="2"] footer .quick select{min-width:0;width:100%}
+body[data-k="2"] footer .omit{grid-area:3/1}
+body[data-k="2"] footer #count{grid-area:3/2;justify-self:start}
+body[data-k="2"] footer .menus{grid-area:3/3/4/5!important;gap:16px}
+body[data-k="2"] footer .excerpt{grid-area:1/1/2/-1;display:flex;align-items:center;border-bottom:1px solid var(--line);padding:3px 0 7px;min-width:0;white-space:normal}
+body[data-k="2"] footer .excerpt[hidden],body[data-k="2"] .excerpt button[hidden]{display:none!important}
+body[data-k="2"] .excerpt button:not(#peek){width:34px;min-height:46px}
+body[data-k="2"] footer #peek{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;height:auto;overflow:visible;max-width:none}
+body[data-k="2"] footer #peek p{display:block;white-space:normal;overflow:visible;text-overflow:clip;max-width:29em;width:100%;min-height:2.8em;align-content:center;height:auto;max-height:none;font:400 clamp(16px,4.5vw,19px)/1.4 pen,book,serif;line-break:strict;text-wrap:balance;margin:0}
+body[data-k="2"] footer #peek small{font:12px/1.5 system-ui;white-space:normal;max-width:none;overflow:visible;margin:0}
+}
+@media(max-width:366px){body[data-k="2"] footer #peek p{min-height:4.2em}}
+@media(max-width:779px) and (max-height:550px){body[data-k="2"] footer .excerpt{display:none}}
 </style><body>
 <header><div class="row"><h1>武汉书店地图</h1></div><nav></nav><div class="row"><button class="find" id="export"></button></div></header>
 <div id="board"><main><canvas></canvas><div id="pins"></div><span id="myFix" hidden aria-hidden="true"></span><button id="queryTag" hidden></button><button id="returnView" hidden>↶ 返回原视图</button><div id="north"><canvas id="dial" width="180" height="180" aria-label="指北针"></canvas></div><div class="tools"><button id="plus" aria-label="放大"></button><button id="minus" aria-label="缩小"></button><button id="home" aria-label="全图"></button><button id="locate" type="button" title="定位到当前位置" aria-label="定位到当前位置"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 1v4m11 7h-4m-7 11v-4M1 12h4"/></svg></button></div><div id="fixBadge" hidden><button id="fixInfo" type="button"></button><button id="fixClear" type="button" title="清除位置" aria-label="清除位置">×</button></div><div id="fixNotice" hidden role="status" aria-live="polite"></div><span id="scale"></span><a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></main></div>
@@ -763,6 +782,20 @@ $('pins').onclick=e=>{let ids=e.target.closest('.pin')?.dataset.ids;if(!e.detail
 view.onwheel=e=>{e.preventDefault();zoom(Math.exp(clip(-e.deltaY*.002,-.7,.7)),e.clientX-view.getBoundingClientRect().left,e.clientY-view.getBoundingClientRect().top)};
 $('plus').onclick=()=>zoom(1.6);$('minus').onclick=()=>zoom(1/1.6);$('home').onclick=()=>{forget();reset()};
 
+const picks=[[2, "书虫是这样的，哪怕不阅读，也能在书的存在本身中获得快乐。"], [17, "江景很开阔，书就一般了。"], [9, "老板一元一斤地收，两元一本地卖。"], [14, "想拍一张照片交代它到底多大，拍不下。"], [2, "这里的氛围让我觉得，如果我带不走大学藏书，放他那里是我的书的荣幸。"], [56, "可惜啊，马上要离开武汉了。"]];
+const phoneQuote=matchMedia('(max-width:779px)');
+const original=quotes.slice();
+function chooseQuotes(){
+ const set=phoneQuote.matches?picks.flatMap(([id,line])=>{
+ const hit=original.find(([i,j,t])=>i===id&&t.includes(line));
+ return hit?[[id,hit[1],line]]:[];
+ }):original;
+ quotes.splice(0,quotes.length,...set);qi=0;
+ document.querySelector('.excerpt').hidden=!quotes.length;
+ $('prev').hidden=$('next').hidden=quotes.length<2;
+ peek();
+}
+phoneQuote.addEventListener('change',chooseQuotes);
 function peek(){
  if(!quotes.length){$('peek').textContent='关于这张地图';$('prev').hidden=$('next').hidden=true;return}
  const [i,j,t]=quotes[qi];$('peek').innerHTML='<p>'+esc(t)+'</p><small>'+esc(byId[i].n)+'　·　'+esc(byId[i].v[j][0])+'</small>'
@@ -1019,7 +1052,7 @@ function keyboardFit(){
  el.style.setProperty('--lift',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')
 }
 window.visualViewport?.addEventListener('resize',keyboardFit);keyboardFit();
-style(2);resize();list(false);peek();new ResizeObserver(resize).observe(view);document.fonts.ready.then(redraw);
+style(2);resize();list(false);chooseQuotes();new ResizeObserver(resize).observe(view);document.fonts.ready.then(redraw);
 
 $('loading').hidden=true;
 })().catch(e=>{document.getElementById('loading').textContent=location.protocol==='file:'?'请通过静态网站打开公开版。本地离线浏览请用个人版。':'地图加载失败，请刷新重试。';console.error(e)})
