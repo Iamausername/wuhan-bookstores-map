@@ -1,6 +1,6 @@
 # 武汉书店地图 · 两江之间
 
-**[打开地图](https://iamausername.github.io/wuhan-bookstores-map/)**　·　[怎么用](#怎么用)　·　[评分标准](#评分标准)
+**[打开地图](https://iamausername.github.io/wuhan-bookstores-map/)**　  ·　　[评分标准](#评分标准)    ·   [怎么用](#怎么用)　
 
 ## 从地图到内容
 我在武汉时，给自己找了一件颇能消磨时间的事，逛书店。到后来，连没开门的店也有东西可记。
