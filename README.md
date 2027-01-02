@@ -1,4 +1,4 @@
-# 武汉书店地图 · 两江之间
+# 武汉书店地图 · 两江三地之间
 
 **[打开地图](https://iamausername.github.io/wuhan-bookstores-map/)**·[评分标准](#评分标准)·[怎么用](#怎么用)　
 
